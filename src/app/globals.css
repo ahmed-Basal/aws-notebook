@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+:root {
+  --desk-bg: #ebe5d9;
+  --desk-grid: #ddd4c3;
+  --paper-bg: #fbf8f1;
+  --paper-dot: #d6cbb8;
+  --paper-border: #d8cbb8;
+  --paper-surface: #ffffff;
+  --paper-surface-border: #e5dccb;
+  --ink-primary: #1e293b;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --ink-blue: #1d4ed8;
+  --ink-red: #be123c;
+  --ink-green: #047857;
+  --ink-purple: #6d28d9;
+  --ink-amber: #b45309;
+  --margin-line: rgba(225, 29, 72, 0.22);
+  --sticky-bg: #fef9c3;
+  --sticky-border: #eab308;
+  --sticky-shadow: rgba(202, 138, 4, 0.22);
+  --sketch-stroke: #1e293b;
+  --sketch-shadow: rgba(30, 41, 59, 0.16);
+  --hl-yellow: rgba(254, 240, 138, 0.82);
+  --hl-mint: rgba(167, 243, 208, 0.78);
+  --hl-rose: rgba(254, 205, 211, 0.78);
+  --hl-sky: rgba(186, 230, 253, 0.8);
+}
+
+.dark-notebook {
+  --desk-bg: #0b0e14;
+  --desk-grid: #161b26;
+  --paper-bg: #141923;
+  --paper-dot: #263042;
+  --paper-border: #2a3446;
+  --paper-surface: #1a212e;
+  --paper-surface-border: #2e3a4e;
+  --ink-primary: #e8eef7;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --ink-blue: #60a5fa;
+  --ink-red: #fb7185;
+  --ink-green: #34d399;
+  --ink-purple: #c084fc;
+  --ink-amber: #fbbf24;
+  --margin-line: rgba(251, 113, 133, 0.24);
+  --sticky-bg: #2c2614;
+  --sticky-border: #ca8a04;
+  --sticky-shadow: rgba(0, 0, 0, 0.45);
+  --sketch-stroke: #cbd5e1;
+  --sketch-shadow: rgba(0, 0, 0, 0.5);
+  --hl-yellow: rgba(202, 138, 4, 0.34);
+  --hl-mint: rgba(16, 185, 129, 0.28);
+  --hl-rose: rgba(225, 29, 72, 0.28);
+  --hl-sky: rgba(14, 165, 233, 0.28);
+}
+
+/* Font switching modes */
+.font-mode-notebook {
+  --font-body: var(--font-ibm-arabic), "Segoe UI", Tahoma, sans-serif;
+  --font-heading: var(--font-marhey), var(--font-cairo), sans-serif;
+  --font-hand-en: var(--font-patrick), "Comic Sans MS", cursive;
+}
+
+.font-mode-clean {
+  --font-body: var(--font-cairo), var(--font-ibm-arabic), sans-serif;
+  --font-heading: var(--font-cairo), sans-serif;
+  --font-hand-en: var(--font-cairo), sans-serif;
+}
+
+.font-mode-hand {
+  --font-body: var(--font-marhey), var(--font-ibm-arabic), sans-serif;
+  --font-heading: var(--font-marhey), sans-serif;
+  --font-hand-en: var(--font-patrick), cursive;
+}
+
+body {
+  background-color: var(--desk-bg);
+  background-image:
+    linear-gradient(to right, var(--desk-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--desk-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-hand-en {
+  font-family: var(--font-hand-en);
+}
+
+.font-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Dot-grid notebook sheet (GPU-safe, zero layer explosion on tall chapters) */
+.notebook-paper {
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(var(--paper-dot) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  border: 2px solid var(--paper-border);
+  box-shadow:
+    0 16px 36px -18px rgba(15, 23, 42, 0.26),
+    -8px 10px 0 -2px var(--paper-bg),
+    -8px 10px 0 0 var(--paper-border);
+}
+
+/* Solid crisp card surface (removed backdrop-filter blur to prevent Chromium tile eviction) */
+.notebook-card {
+  background-color: var(--paper-surface);
+  border: 1.5px solid var(--paper-surface-border);
+}
+
+/* Excalidraw sketchy boxes */
+.sketch-box {
+  border: 2px solid var(--sketch-stroke);
+  border-radius: 14px 4px 16px 6px / 6px 14px 5px 15px;
+  box-shadow: 4px 4px 0 0 var(--sketch-shadow);
+}
+
+.sketch-pill {
+  border: 2px solid var(--sketch-stroke);
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+}
+
+.sticky-note {
+  background: var(--sticky-bg);
+  border: 1.5px solid var(--sticky-border);
+  box-shadow: 4px 5px 0 0 var(--sticky-shadow);
+}
+
+/* Highlighter strokes */
+.hl-yellow {
+  background: linear-gradient(
+    104deg,
+    transparent 1%,
+    var(--hl-yellow) 3%,
+    var(--hl-yellow) 95%,
+    transparent 99%
+  );
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+.hl-mint {
+  background: linear-gradient(
+    104deg,
+    transparent 1%,
+    var(--hl-mint) 3%,
+    var(--hl-mint) 95%,
+    transparent 99%
+  );
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+.hl-rose {
+  background: linear-gradient(
+    104deg,
+    transparent 1%,
+    var(--hl-rose) 3%,
+    var(--hl-rose) 95%,
+    transparent 99%
+  );
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+.hl-sky {
+  background: linear-gradient(
+    104deg,
+    transparent 1%,
+    var(--hl-sky) 3%,
+    var(--hl-sky) 95%,
+    transparent 99%
+  );
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+/* Lightweight opacity-only entrance (NO lingering 3D transform layer!) */
+@keyframes pageFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-page-fade {
+  animation: pageFadeIn 0.22s ease-out;
+}
+
+/* Spiral binding rings on desktop */
+.spiral-ring {
+  width: 24px;
+  height: 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #94a3b8 0%, #475569 50%, #cbd5e1 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
